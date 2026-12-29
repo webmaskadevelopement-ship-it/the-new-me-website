@@ -939,15 +939,26 @@ img {
 
 .story-grid-desktop {
   display: flex;
-  gap: var(--space-md) var(--space-sm);
-  justify-content: center;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 24px;
+  padding-right: 24px;
+  width: max-content;
+  align-items: stretch;
+  animation: scroll-story-marquee 34s linear infinite;
+}
+
+.story-grid-desktop:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-story-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .story-grid-desktop .video-thumb {
-  flex: 0 0 calc(33.333% - var(--space-sm));
-  min-width: 280px;
+  flex: 0 0 320px;
+  min-width: 320px;
 }
 
 .story-slider-mobile {
@@ -3570,6 +3581,19 @@ svg {
   font-size: 1.05rem !important;
   line-height: 1.35 !important;
   margin-block: 4px 6px !important;
+}
+
+@media (max-width: 768px) {
+  .blog-section .blog-card img {
+    width: 110px !important;
+    min-width: 110px !important;
+    height: 110px !important;
+    max-height: 110px !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+  .blog-section .blog-card-content {
+    padding: 10px 14px !important;
+  }
 }
 
 /* Restore clean pale-sage Newsletter card with crisp botanical leaves */

@@ -873,15 +873,12 @@ body.protein-page .footer {
   transition: opacity 0.3s ease;
 }
 
-/* Mobile Protein Page: Concise below-hero experience (no endless scrolling) */
+/* Mobile Protein Page: Keep 5 core sections (Nourish, Ingredients, Nutrition, Reviews, Acquisition) */
 @media (max-width: 768px) {
   body.protein-page #benefits,
   body.protein-page #story-of-product,
-  body.protein-page #ingredients,
   body.protein-page #comparison,
-  body.protein-page #sensory,
-  body.protein-page #nutrition,
-  body.protein-page #reviews {
+  body.protein-page #sensory {
     display: none !important;
   }
 }

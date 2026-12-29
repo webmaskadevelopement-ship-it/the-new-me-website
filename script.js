@@ -6,6 +6,17 @@
 (function () {
   'use strict';
 
+  // Clone story video cards once for seamless infinite marquee loop
+  const storyTrack = document.querySelector('.story-grid-desktop');
+  if (storyTrack && !storyTrack.dataset.cloned) {
+    storyTrack.dataset.cloned = 'true';
+    Array.from(storyTrack.children).forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      storyTrack.appendChild(clone);
+    });
+  }
+
   // --- DOM references ---
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
