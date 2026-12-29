@@ -678,8 +678,8 @@
       // 7. Setup ScrollTrigger with instant, direction-aware scrub & text animations
       this.initScrollTrigger();
 
-      // 8. Setup Gentle Dead-Zone Settle Listener (Argon Step 5)
-      this.initDeadZoneSettle();
+      // 8. Setup Gentle Dead-Zone Settle Listener (Desktop only — never hijack mobile touch)
+      if (this.isDesktop) this.initDeadZoneSettle();
 
       // 9. Setup interactive Chapter Bar click navigation
       this.initChapterBarNav();
@@ -845,7 +845,7 @@
       }
 
       this.ctx.imageSmoothingEnabled = true;
-      this.ctx.imageSmoothingQuality = 'high';
+      this.ctx.imageSmoothingQuality = this.isDesktop ? 'high' : 'low';
 
       // Pre-compute render dimensions to avoid heavy layout math on every frame tick
       const isMobile = !this.isDesktop;
@@ -1301,10 +1301,10 @@
         // Dynamically configure Lenis for active device profile
         if (window.proteinLenis && window.proteinLenis.options) {
           if (isMobile) {
-            // Brick-wall resistance: stops doom-scrolling past animation
-            window.proteinLenis.options.duration = 0.55;
-            window.proteinLenis.options.wheelMultiplier = 0.30;
-            window.proteinLenis.options.touchMultiplier = 0.10;
+            // 1:1 native touch scroll velocity (no thumb resistance)
+            window.proteinLenis.options.duration = 0.45;
+            window.proteinLenis.options.wheelMultiplier = 1.0;
+            window.proteinLenis.options.touchMultiplier = 1.0;
             window.proteinLenis.options.syncTouch = false;
           } else {
             // Responsive inertia for 16:9 desktop (eliminates wheel-scroll fatigue)
@@ -1519,8 +1519,8 @@
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: isMobile ? 0.30 : 0.40,
-        touchMultiplier: isMobile ? 0.10 : 0.55, // Brick-wall thumb resistance: stops doom-scrolling
+        wheelMultiplier: isMobile ? 1.0 : 0.40,
+        touchMultiplier: isMobile ? 1.0 : 0.55, // 1:1 native touch scroll on mobile
         syncTouch: false,
         infinite: false,
         autoResize: true
