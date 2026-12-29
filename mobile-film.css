@@ -1,0 +1,465 @@
+/* ==========================================================================
+   MOBILE FILM v3 — WebGL2 Single Sticky Stage (Shopify Editions-inspired).
+   <=768px only. Desktop (>768px) keeps the pinned 2D canvas scrub films untouched.
+
+   Layers inside .mstage-viewport (sticky, 0 ScrollTrigger pin: true jitter):
+     z: 1  .mstage-bg          Poster + textures / clean WebGL-off fallback
+     z: 15 .mstage-gl          Full-bleed WebGL2 canvas (FBM + Sobel etch + glow)
+     z: 18 .mstage-reticle     Botanical golden-ratio SVG construction lines
+     z: 22 .mstage-scrim       Radial WCAG AA contrast shield behind copy
+     z: 30 .mstage-copy-stack  Rising dead-center typography & finale CTA
+     z: 40 .mstage-index/.mstage-cue/.mstage-progress
+   ========================================================================== */
+
+:root {
+  --font-stage-display: 'Instrument Serif', Georgia, serif;
+  --font-stage-ui: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+@media (min-width: 769px) {
+  .mstage-track { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  #book-page-film,
+  #protein-scroll-section { display: none; }
+}
+
+/* --- Track & Sticky Viewport --------------------------------------------- */
+
+.mstage-track {
+  position: relative;
+  width: 100%;
+  background: #050807;
+  color: #f8fafc;
+}
+
+#mobile-book-film {
+  height: 440vh;
+  height: 440svh;
+}
+
+#mobile-protein-film {
+  height: 740vh;
+  height: 740svh;
+  margin-top: var(--header-height, 56px);
+  background: #070d09;
+}
+
+.mstage-viewport {
+  position: sticky;
+  top: var(--header-height, 56px);
+  width: 100%;
+  height: calc(100vh - var(--header-height, 56px));
+  height: calc(100svh - var(--header-height, 56px));
+  overflow: clip;
+  isolation: isolate;
+  background: #050807;
+}
+
+/* --- Layer 1: DOM Textures & Instant First-Paint Poster / Fallback ------- */
+
+.mstage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.mstage-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.mstage-bg-layer:not([data-index="0"]) {
+  opacity: 0;
+}
+
+.mstage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  will-change: transform;
+  filter: brightness(0.72) contrast(1.04);
+}
+
+/* --- Layer 15: Real-Time WebGL2 Dissolve & Etch Canvas ------------------- */
+
+.mstage-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.72) contrast(1.04);
+  display: block;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.mstage-track.is-gl-ready .mstage-gl {
+  opacity: 1;
+}
+
+.mstage-track.is-gl-error .mstage-gl {
+  display: none;
+}
+
+/* --- Layer 18: Architectural Botanical Hairline Reticle ------------------ */
+
+.mstage-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  pointer-events: none;
+  color: rgba(244, 235, 208, 0.24);
+  will-change: transform, opacity;
+}
+
+.mstage-reticle line,
+.mstage-reticle circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.mstage-reticle-ring {
+  transition: opacity 0.35s ease;
+}
+
+/* --- Layer 22: Disabled (no cheap dark scrims on scroll stages) ----------- */
+
+.mstage-scrim {
+  display: none !important;
+}
+
+/* --- Layer 30: Rising Dead-Center Editorial Copy ------------------------- */
+
+.mstage-copy-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.mstage-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem 2.2rem;
+  pointer-events: none;
+}
+
+.mstage-copy.is-active {
+  pointer-events: auto;
+}
+
+.mstage-copy[inert] {
+  visibility: hidden;
+}
+
+.mstage-copy-inner {
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mstage-kicker {
+  font-family: var(--font-stage-ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 235, 208, 0.86);
+  margin: 0 0 0.7rem;
+  text-shadow: 0 1px 12px rgba(3, 10, 6, 0.65);
+  will-change: transform, opacity;
+}
+
+.mstage-title {
+  font-family: var(--font-stage-display);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(2.45rem, 10.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #f5f2eb;
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.1em;
+  overflow: visible;
+  text-wrap: balance;
+  text-rendering: optimizeLegibility;
+  text-shadow: none;
+  will-change: transform, opacity;
+}
+
+.mstage-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.mstage-sub {
+  font-family: var(--font-stage-display);
+  font-style: italic;
+  font-size: clamp(1.18rem, 4.8vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(244, 241, 232, 0.94);
+  margin: 0 0 0.85rem;
+  max-width: 19.5rem;
+  text-wrap: pretty;
+  text-shadow: 0 2px 18px rgba(3, 10, 6, 0.65);
+  will-change: transform, opacity;
+}
+
+.mstage-text {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.2rem, 4.9vw, 1.46rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: #f5f2eb;
+  margin: 0 0 1rem;
+  width: 100%;
+  max-width: 24rem;
+  overflow: visible;
+  text-wrap: pretty;
+  text-shadow: none;
+  will-change: transform, opacity;
+}
+
+.mstage-text::first-letter {
+  font-family: 'Pinyon Script', 'Instrument Serif', Georgia, serif;
+  font-size: 2.05em;
+  line-height: 0.72;
+  padding-right: 0.06em;
+  font-weight: 400;
+  color: #f5f2eb;
+}
+
+.mstage-lead {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.mstage-author {
+  font-family: var(--font-stage-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 235, 208, 0.86);
+  margin: 0 0 1.35rem;
+  text-shadow: 0 1px 12px rgba(3, 10, 6, 0.65);
+  will-change: transform, opacity;
+}
+
+.mstage-cta,
+.btn.btn-primary.mstage-cta {
+  pointer-events: auto;
+  will-change: transform, opacity;
+  background-color: #f6f2e9;
+  color: #142416;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 9999px;
+  font-family: var(--font-stage-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  min-height: 44px;
+  padding: 12px 28px;
+  box-shadow: 0 10px 28px rgba(4, 9, 6, 0.36);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+
+.btn.btn-primary.mstage-cta:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #142416;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(4, 9, 6, 0.44);
+}
+
+.btn.btn-primary.mstage-cta:active {
+  transform: translateY(0) !important;
+}
+
+.mstage-cta:focus-visible {
+  outline: 2px solid #fff8e6;
+  outline-offset: 4px;
+}
+
+.mstage-copy:not([data-index="0"]) .mstage-title,
+.mstage-copy:not([data-index="0"]) .mstage-kicker,
+.mstage-copy:not([data-index="0"]) .mstage-sub,
+.mstage-copy:not([data-index="0"]) .mstage-text,
+.mstage-copy:not([data-index="0"]) .mstage-author,
+.mstage-copy:not([data-index="0"]) .mstage-cta {
+  opacity: 0;
+}
+
+/* --- Layer 40: Chapter Index Rail & Progress Bar ------------------------- */
+
+.mstage-index {
+  position: absolute;
+  left: 1.1rem;
+  bottom: calc(1.35rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  pointer-events: none;
+}
+
+.mstage-index-item {
+  font-family: var(--font-stage-ui);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.44);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color 0.14s ease-out, transform 0.14s ease-out;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+.mstage-index-item .num {
+  display: inline-block;
+  width: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mstage-index-item.is-active {
+  color: #fff8e6;
+  transform: translateX(3px);
+}
+
+.mstage-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 41;
+  pointer-events: none;
+}
+
+.mstage-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: #f4ebd0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.mstage-cue {
+  position: absolute;
+  right: 1.15rem;
+  bottom: calc(1.35rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  font-family: var(--font-stage-ui);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.78);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* --- Narrow Phones ------------------------------------------------------- */
+
+@media (max-width: 374px) {
+  .mstage-copy-inner { max-width: 19.5rem; }
+  .mstage-title { font-size: clamp(2.15rem, 9.2vw, 2.65rem); }
+  .mstage-index { left: 0.85rem; }
+}
+
+/* --- Reduced Motion Fallback (complete static story, zero scrub) --------- */
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-book-film,
+  #mobile-protein-film {
+    height: auto !important;
+  }
+
+  .mstage-viewport {
+    position: relative;
+    top: 0;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mstage-gl,
+  .mstage-reticle,
+  .mstage-scrim,
+  .mstage-index,
+  .mstage-progress,
+  .mstage-cue {
+    display: none !important;
+  }
+
+  .mstage-bg,
+  .mstage-copy-stack {
+    display: contents;
+  }
+
+  .mstage-bg-layer,
+  .mstage-bg-layer:not([data-index="0"]) {
+    position: relative;
+    height: 70svh;
+    opacity: 1 !important;
+  }
+
+  .mstage-media {
+    transform: none !important;
+  }
+
+  .mstage-copy {
+    position: relative;
+    inset: auto;
+    min-height: 16rem;
+    padding: 2.2rem 1.4rem;
+    background: #08100b;
+    pointer-events: auto;
+    visibility: visible !important;
+  }
+
+  /* Pair each image directly above its chapter copy in reading order */
+  .mstage-bg-layer[data-index="0"] { order: 0; }
+  .mstage-copy[data-index="0"]     { order: 1; }
+  .mstage-bg-layer[data-index="1"] { order: 2; }
+  .mstage-copy[data-index="1"]     { order: 3; }
+  .mstage-bg-layer[data-index="2"] { order: 4; }
+  .mstage-copy[data-index="2"]     { order: 5; }
+  .mstage-bg-layer[data-index="3"] { order: 6; }
+  .mstage-copy[data-index="3"]     { order: 7; }
+  .mstage-bg-layer[data-index="4"] { order: 8; }
+  .mstage-copy[data-index="4"]     { order: 9; }
+  .mstage-bg-layer[data-index="5"] { order: 10; }
+  .mstage-copy[data-index="5"]     { order: 11; }
+
+  .mstage-copy * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

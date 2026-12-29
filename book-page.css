@@ -1,0 +1,1571 @@
+/* =========================================================================
+   THE BOOK — book.html
+   A scroll-told book: pinned film (shared primitives from book-film.css)
+   set with proper textbook typography — running heads, folios, definitions,
+   numbered principles, drop caps — revealed by the FadeContent "mist" port.
+   Below the film: the white reader stage (marquee) and the purchase block.
+   ========================================================================= */
+
+/* --------------------------------------------------------------------------
+   Film chapters — the textbook page.
+   Opacity of the type is driven by fade-content.js (per child, mist masks);
+   this sheet only sets type, structure and the soft haze that keeps the
+   text legible over radiant frames. No panels, no cards — the frame is
+   the page.
+   -------------------------------------------------------------------------- */
+.book-page-chapters {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.book-page-chapter {
+  grid-area: 1 / 1;
+  width: min(60rem, calc(100vw - 4rem));
+  place-self: center;
+  padding: 0;
+  position: relative;
+  overflow: visible;
+}
+
+/* Scroll chapter overlay — clean typography directly over the visual stage (no dark haze/scrim). */
+.book-page-chapter::before {
+  display: none;
+  content: none;
+}
+
+/* Running head — the printed-page header: book title left, chapter/folio right */
+.bp-running {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(3, 10, 6, 0.6);
+}
+
+.bp-running span:last-child {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.bp-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.45rem, 5.2vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 1.15rem;
+  text-rendering: optimizeLegibility;
+  text-shadow:
+    0 4px 64px rgba(3, 10, 6, 0.72),
+    0 2px 4px rgba(3, 10, 6, 0.45);
+}
+
+/* Epigraph reads as front matter: italic, lyric, centered — the way real
+   books set their opening pages. */
+.book-page-chapter[data-chapter='epigraph'] {
+  text-align: center;
+}
+
+.book-page-chapter[data-chapter='epigraph'] .bp-title {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.book-page-chapter[data-chapter='epigraph'] .bp-copy {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Body copy — a true reading serif (Newsreader), set on a book measure */
+.bp-copy {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.04rem, 1.25vw, 1.16rem);
+  font-weight: 400;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.96);
+  max-width: 34rem;
+  margin: 0;
+  text-shadow:
+    0 1px 2px rgba(3, 10, 6, 0.55),
+    0 2px 34px rgba(3, 10, 6, 0.9);
+}
+
+/* Drop cap — the textbook signature. Applied where a copy block opens a
+   lesson (chapters one and two). */
+.book-page-chapter[data-chapter='chapter-one'] .bp-copy::first-letter,
+.book-page-chapter[data-chapter='chapter-two'] .bp-copy::first-letter {
+  float: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 3.05em;
+  line-height: 0.82;
+  padding: 0.06em 0.12em 0 0;
+  color: #ffffff;
+  text-shadow: 0 3px 30px rgba(3, 10, 6, 0.85);
+}
+
+/* Definition rows — dictionary entries, hairline separated */
+.bp-defs {
+  margin: 0 0 1.3rem;
+}
+
+.bp-def {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+}
+
+.bp-def + .bp-def {
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.bp-def-term {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(3, 10, 6, 0.6);
+}
+
+.bp-def-text {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow:
+    0 1px 2px rgba(3, 10, 6, 0.6),
+    0 2px 26px rgba(3, 10, 6, 0.85);
+}
+
+/* Numbered rule (chapter two) — one hairline entry with a roman numeral */
+.bp-rule {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.6rem 0 0.75rem;
+  margin: 0 0 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.bp-rule-num {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bp-rule p {
+  margin: 0;
+}
+
+.bp-rule em {
+  font-style: italic;
+}
+
+/* Principles (chapter three) — numbered practice rows */
+.bp-principles {
+  margin-top: 0.4rem;
+}
+
+.bp-principle {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.72rem 0;
+}
+
+.bp-principle + .bp-principle {
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.bp-principle span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 24px rgba(3, 10, 6, 0.85);
+}
+
+.bp-principle p {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 1px 2px rgba(3, 10, 6, 0.55),
+    0 2px 30px rgba(3, 10, 6, 0.9);
+}
+
+/* Finale — the product page of the book: centered over the calm wide shot */
+.book-page-chapter.bp-finale {
+  place-self: center;
+  padding: 0 0 6svh;
+  text-align: center;
+}
+
+.bp-finale::before {
+  inset: -18% -30%;
+}
+
+.bp-finale-eyebrow {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 1.1rem;
+  text-shadow: 0 1px 2px rgba(3, 10, 6, 0.55);
+}
+
+.bp-finale-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(3.2rem, 7.2vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 1.2rem;
+  text-rendering: optimizeLegibility;
+  text-shadow:
+    0 6px 80px rgba(3, 10, 6, 0.78),
+    0 2px 4px rgba(3, 10, 6, 0.45);
+}
+
+.bp-finale-tagline {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 32rem;
+  margin: 0 auto 1.45rem;
+  text-shadow:
+    0 1px 2px rgba(3, 10, 6, 0.5),
+    0 2px 28px rgba(3, 10, 6, 0.8);
+}
+
+.bp-finale-author {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(3, 10, 6, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   Closing whiteout — the film dissolves into light and hands the stage to
+   the white reader section below. Opacity is driven per-frame by
+   book-page.js; no transition (scroll is the transition).
+   -------------------------------------------------------------------------- */
+.book-page-whiteout {
+  position: absolute;
+  inset: 0;
+  /* BELOW the chapters (z5): the white type drowns into the flood and
+     re-emerges in ink on the held page — above canvas/scrim, below text. */
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  /* ── PAPER (procedural, zero-asset) ──────────────────────────────
+     Layered background: a warm cream base, fine fractal grain, and a
+     whisper-soft vignette so the screen reads as a sheet of book paper.
+     The grain is a 128px feTurbulence tile (seeded, static) blended
+     multiply — cheap, crisp at any DPI, invisible to performance. */
+  background-color: #FAF9F6;
+  background-image:
+    radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0.028) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.018) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23p)' opacity='0.035'/%3E%3C/svg%3E");
+  background-blend-mode: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — no pin, no scrub, no marquee motion. Poster as a still;
+   chapters set as a clean typographic page in reading order.
+   -------------------------------------------------------------------------- */
+.book-page-film.reduced-motion .book-page-chapters {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.25rem;
+  padding: 3.5rem 1.5rem 4rem;
+  pointer-events: auto;
+  background: #050807;
+}
+
+.book-page-film.reduced-motion .book-page-chapter {
+  position: static;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.book-page-film.reduced-motion .book-page-chapter.bp-finale {
+  padding: 0;
+}
+
+.book-page-film.reduced-motion .book-page-whiteout {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   THE WHITE STAGE — reader voices (marquee)
+   Arrived at through the closing white bloom, so the section is pure white
+   and the seam is invisible.
+   -------------------------------------------------------------------------- */
+.book-readers {
+  background: #ffffff;
+  padding: clamp(4.5rem, 9vh, 7rem) 0 3.5rem;
+}
+
+.book-readers-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.book-readers-eyebrow {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2a4b2c);
+  margin: 0 0 0.9rem;
+}
+
+.book-readers-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #1a1a1a);
+  margin: 0;
+}
+
+/* Infinite marquee (react-bits pattern, protein-page parity) */
+.reviews-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 0.5rem 0 1.5rem;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: bookReadersMarquee 46s linear infinite;
+}
+
+/* Margin (not flex gap) so the duplicated set makes the track exactly two
+   sets wide — the -50% translate loop lands pixel-perfect. */
+.reader-card {
+  margin-right: 1.5rem;
+}
+
+.reviews-marquee-container:hover .reviews-marquee-track,
+.reviews-marquee-container:active .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes bookReadersMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Reader card — a page from the book's margins: warm paper, hairline edge */
+.reader-card {
+  width: clamp(300px, 26vw, 380px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.7rem 1.7rem 1.4rem;
+  background: #fbfaf6;
+  border: 1px solid #e8e5dc;
+  border-radius: 4px;
+}
+
+.reader-stars {
+  display: flex;
+  gap: 3px;
+}
+
+.reader-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--primary-green, #2a4b2c);
+}
+
+.reader-card blockquote {
+  margin: 0;
+}
+
+.reader-card blockquote p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #333333;
+  margin: 0;
+}
+
+.reader-card blockquote p::before {
+  content: '\201C';
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6em;
+  line-height: 0;
+  vertical-align: -0.28em;
+  margin-right: 0.06em;
+  color: var(--primary-green, #2a4b2c);
+}
+
+.reader-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #e8e5dc;
+}
+
+.reader-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eef6f0;
+  color: var(--primary-green, #2a4b2c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.reader-who {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.reader-who strong {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary, #1a1a1a);
+}
+
+.reader-who em {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--primary-green, #2a4b2c);
+}
+
+/* --------------------------------------------------------------------------
+   THE PURCHASE — one decisive block under the reader voices.
+   -------------------------------------------------------------------------- */
+.book-buy {
+  background: var(--bg-off-white, #f8f7f2);
+  border-top: 1px solid var(--border-light, #e0e0e0);
+  padding: clamp(4.5rem, 10vh, 7.5rem) 0;
+}
+
+.book-buy-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.book-buy-cover {
+  display: flex;
+  justify-content: center;
+}
+
+.book-buy-cover img {
+  width: min(100%, 380px);
+  height: auto;
+  border-radius: 4px;
+  box-shadow:
+    0 36px 70px -24px rgba(26, 42, 28, 0.38),
+    0 10px 24px -8px rgba(26, 42, 28, 0.18);
+}
+
+.book-buy-eyebrow {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--primary-green, #2a4b2c);
+  margin: 0 0 0.9rem;
+}
+
+.book-buy-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--text-primary, #1a1a1a);
+  margin: 0 0 0.65rem;
+}
+
+.book-buy-edition {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #555555);
+  margin: 0 0 1.4rem;
+}
+
+.book-buy-tagline {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+  line-height: 1.75;
+  color: #333333;
+  max-width: 34rem;
+  margin: 0 0 2.2rem;
+}
+
+.book-buy-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.4rem;
+}
+
+.book-buy-btn {
+  padding: 1rem 2.2rem;
+  font-size: 1rem;
+}
+
+.book-buy-amazon {
+  height: 34px;
+  width: auto;
+  align-self: center;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+
+.book-buy-awards {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  padding-bottom: 2.2rem;
+  border-bottom: 1px solid var(--border-light, #e0e0e0);
+  margin-bottom: 1.8rem;
+}
+
+.book-buy-awards img {
+  height: 58px;
+  width: auto;
+}
+
+.book-buy-author {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.book-buy-author-name {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-primary, #1a1a1a);
+}
+
+.book-buy-signature {
+  height: 34px;
+  width: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .book-buy-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .book-buy-tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .book-buy-actions,
+  .book-buy-awards,
+  .book-buy-author {
+    justify-content: center;
+  }
+
+  .book-buy-awards {
+    gap: 1rem;
+  }
+
+  .book-buy-awards img {
+    height: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .book-page-chapter {
+    width: min(40rem, calc(100vw - 2.5rem));
+    padding-top: max(10svh, 76px);
+  }
+
+  .bp-title {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+
+  .bp-copy {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .bp-def {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .bp-principle {
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.8rem;
+  }
+
+  .reviews-marquee-track {
+    animation-duration: 34s;
+  }
+
+  .reader-card {
+    width: 290px;
+    margin-right: 1rem;
+    padding: 1.3rem 1.2rem 1.1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — marquee becomes a patient horizontal scroller.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    padding-bottom: 0.75rem;
+  }
+
+  .reader-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   White stage — press row + from-the-pages quote row (honest content).
+   -------------------------------------------------------------------------- */
+.press-marquee {
+  padding: 0.25rem 0 0.75rem;
+}
+
+.press-track {
+  animation-duration: 52s;
+}
+
+.press-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2.75rem;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+.press-item:hover,
+.press-item:focus-visible {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+.press-item img {
+  height: 42px;
+  width: auto;
+}
+
+.book-pages-quotes-head {
+  margin-top: 2.4rem;
+  text-align: center;
+}
+
+.quotes-marquee {
+  padding-top: 0.5rem;
+}
+
+.quotes-track {
+  animation-direction: reverse;
+  animation-duration: 66s;
+}
+
+.quote-card {
+  max-width: 30rem;
+}
+
+.quote-card .reader-who strong {
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .press-item {
+    margin: 0 1.9rem;
+  }
+
+  .press-item img {
+    height: 32px;
+  }
+
+  .quote-card {
+    max-width: 24rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ScrollTrigger restores the stylesheet's scroll-behavior after every
+   programmatic scroll (it re-applies "smooth" from style.css over our
+   inline auto — measured live). A film page must stay auto or the restore
+   re-introduces smooth-scroll jitter during pinned transforms.
+   !important author rule beats the inline style ScrollTrigger writes.
+   -------------------------------------------------------------------------- */
+html:has(body.has-scroll-film) {
+  scroll-behavior: auto !important;
+}
+
+/* ==========================================================================
+   OPEN-BOOK SPREADS (v2) — the user's format:
+   film carries the kicker + title in white; each baked bloom floods white
+   and the SAME block re-sets in ink as a two-page spread (left/right).
+   The dark legibility gradient is GONE — type sits directly on the film.
+   ========================================================================== */
+
+/* Kill the dark green radial that sat behind every chapter (user: ugly) */
+.book-page-chapter::before {
+  content: none;
+}
+
+/* Film phase: kicker + title only; spread hidden */
+.book-page-chapter .bp-spread {
+  display: none;
+}
+
+/* White phase: the spread opens like a two-page book */
+.book-page-chapter.on-white .bp-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.bp-page {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: clamp(0.98rem, 1.12vw, 1.09rem);
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+.bp-page p {
+  margin: 0;
+}
+
+.bp-page p + p {
+  margin-top: 1.05em;
+}
+
+/* Drop cap on the left page — the newspaper opening */
+/* drop cap is now a manual .bp-dropcap span (line splitting replaces ::first-letter) */
+
+/* Ink re-set on the white page (was white-on-film) */
+.book-page-chapter.on-white .bp-running {
+  border-bottom-color: rgba(19, 26, 18, 0.28);
+}
+
+.book-page-chapter.on-white .bp-running span {
+  color: rgba(19, 26, 18, 0.72);
+  text-shadow: none;
+}
+
+.book-page-chapter.on-white .bp-title,
+.book-page-chapter.on-white .bp-finale-title {
+  color: #131a12;
+  text-shadow: none;
+}
+
+.book-page-chapter.on-white .bp-page {
+  color: #1c241a;
+}
+
+.book-page-chapter .bp-page {
+  color: #1c241a;
+  text-shadow: none;
+}
+
+/* On-white spread is centered in the upper-safe zone, roomier */
+/* Unified text placement — identical on video backdrop and white page.
+   Applied on the BASE chapter so there is never a top-position flash
+   before the engine adds .is-active. */
+.book-page-chapter {
+  place-self: center center;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 70rem;
+}
+
+/* Pull-quote (S4) — one italic line, white on film */
+.bp-quote-line {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0;
+  text-shadow:
+    0 4px 72px rgba(3, 10, 6, 0.8),
+    0 2px 4px rgba(3, 10, 6, 0.5);
+}
+
+/* Finale CTA — clickable only while active */
+.book-page-chapter .book-chapter-cta {
+  pointer-events: none;
+}
+
+.book-page-chapter.is-active .book-chapter-cta {
+  pointer-events: auto;
+  /* Reveal: the base .book-chapter-cta rule (style.css) hides the button;
+   * the .book-chapter.is-active reveal selectors never match this markup
+   * (class is book-page-chapter), so the finale CTA stayed opacity: 0 —
+   * invisible yet clickable. Transition (0.6s ease, 0.25s delay) inherits
+   * from the base rule so the stagger after title/tagline is kept. */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.book-page-chapter.on-white .bp-finale-tagline {
+  color: #1c241a;
+  text-shadow: none;
+}
+
+/* Mobile: spread stacks to a single readable column */
+@media (max-width: 768px) {
+  .book-page-chapter.on-white .bp-spread {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    max-width: 30rem;
+  }
+
+  .book-page-chapter.on-white {
+    padding: 0 1.4rem;
+  }
+
+
+}
+
+/* Reduced motion: spreads visible, ink on the white poster area */
+.book-film-section.reduced-motion .bp-spread,
+.book-page-film.reduced-motion .bp-spread {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+.book-film-section.reduced-motion .book-page-chapter,
+.book-page-film.reduced-motion .book-page-chapter {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   v3 EDITORIAL CRAFT — line-mask title rise, running-head settle,
+   scroll-linked paragraph reveals (ink on the white spread).
+   ========================================================================== */
+
+.bp-title {
+  overflow: visible;
+  padding-bottom: 0.16em;
+}
+
+.bp-title-inner,
+.bp-finale-title-inner {
+  display: inline-block;
+  transform: translateY(118%);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  will-change: transform;
+}
+
+.book-page-chapter.is-active .bp-title-inner,
+.book-page-chapter.is-active .bp-finale-title .bp-title-inner {
+  transform: translateY(0);
+}
+
+/* Running head: fades in while its tracking settles from wide to final */
+.bp-running {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.1s;
+}
+
+.bp-running span {
+  letter-spacing: 0.55em;
+  transition: letter-spacing 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.book-page-chapter.is-active .bp-running {
+  opacity: 1;
+}
+
+.book-page-chapter.is-active .bp-running span {
+  letter-spacing: 0.3em;
+}
+
+/* White-to-ink transform must be felt: smooth color on the flood, never
+   white-on-white. (Engine starts on-white at the ramp, not the hold.) */
+.bp-title,
+.bp-running span,
+.bp-finale-title {
+  transition-property: transform, color;
+  transition-duration: 0.7s, 0.7s;
+}
+
+.bp-page p {
+  transition: none; /* opacity is scrubbed per scroll step by the engine */
+}
+
+/* Paragraph defaults: hidden only when the engine will drive them */
+@media (prefers-reduced-motion: no-preference) {
+  .book-page-chapter .bp-page p {
+    opacity: 0;
+  }
+}
+
+/* Spread layout while paragraphs are arriving: pages top-aligned */
+.book-page-chapter.on-white .bp-spread {
+  align-items: start;
+}
+
+/* Reduced motion: everything readable, no masks */
+@media (prefers-reduced-motion: reduce) {
+  .bp-title-inner,
+  .bp-finale-title-inner {
+    transform: none;
+    transition: none;
+  }
+
+  .bp-running {
+    opacity: 1;
+    transition: none;
+  }
+
+  .bp-running span {
+    letter-spacing: 0.3em;
+    transition: none;
+  }
+}
+
+/* Container visibility: only the active block shows (stacked grid);
+   the engine toggles .is-active, everything else stays hidden. */
+.book-page-chapter {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-page-chapter.is-active {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   v5 — REACT BITS SplitText port (line-by-line) + adaptive ink + speed
+   ========================================================================== */
+
+/* Word measurement helper: MUST stay inline so measured line breaks
+   match the final natural wrapping exactly */
+.bp-w {
+  display: inline;
+}
+
+/* Line containers: full overflow visible so descenders (g, y, p, q) never clip */
+.bp-line {
+  display: block;
+  overflow: visible;
+  padding-bottom: 0.06em;
+  margin-bottom: 0;
+}
+
+.bp-line-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Spread lines: scroll-scrubbed by the engine — no CSS transition */
+.bp-spread .bp-line-inner {
+  transition: none;
+}
+
+/* Title lines: class-driven rise, snappy (0.75s, staggered via inline delay) */
+.bp-title .bp-line-inner,
+.bp-finale-title .bp-line-inner {
+  transform: translateY(118%);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    color 0.5s ease,
+    text-shadow 0.5s ease;
+}
+
+.book-page-chapter.is-active .bp-title .bp-line-inner,
+.book-page-chapter.is-active .bp-finale-title .bp-line-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Running head: tightened (was 1.7s — too slow) */
+.bp-running {
+  transition: opacity 0.5s ease 0.05s;
+}
+
+.bp-running span {
+  transition: letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, color 0.5s ease;
+}
+
+/* Adaptive ink — bright frames flip white type to ink (print on a page) */
+.book-page-chapter.ink-title .bp-line-inner,
+.book-page-chapter.ink-title .bp-running span,
+.book-page-chapter.ink-title .bp-quote-line {
+  color: #131a12;
+  text-shadow: none;
+}
+
+/* Drop cap: manual span (first-letter breaks after line splitting) */
+
+
+/* Short viewports: keep the whole spread inside the pinned screen */
+@media (max-height: 780px) {
+  .book-page-chapter.on-white .bp-spread {
+    gap: 2rem;
+  }
+
+  .book-page-chapter.on-white .bp-title {
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .book-page-chapter.on-white .bp-page {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .book-page-chapter.on-white .bp-running {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Reduced motion: lines settled, everything readable */
+@media (prefers-reduced-motion: reduce) {
+  .bp-line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* Measurement geometry: must mirror the on-white spread EXACTLY so the
+   measured line breaks match the rendered ones */
+.book-page-chapter.bp-measure {
+  place-self: center center;
+  max-width: 70rem;
+  padding: 0 2rem;
+  opacity: 0;
+}
+
+.book-page-chapter.bp-measure .bp-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  text-align: left;
+  visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .book-page-chapter.bp-measure {
+    padding: 0 1.4rem;
+  }
+
+  .book-page-chapter.bp-measure .bp-spread {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    max-width: 30rem;
+  }
+}
+
+/* ==========================================================================
+   USER STRICT RULE: plain text on the film. No boxes, no gradients, no
+   translucent "shit" behind type, no halos. Kill anything that was not
+   the ink glyph itself.
+   ========================================================================== */
+.book-page-chapter::before,
+.book-page-chapter::after {
+  content: none !important;
+  display: none !important;
+}
+
+.book-page-chapter,
+.book-page-chapter * {
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Soft backdrop scrim on the bright finale frame so white serif stays WCAG-legible */
+.book-page-chapter.bp-finale {
+  text-shadow: 0 2px 18px rgba(6, 16, 9, 0.72), 0 1px 4px rgba(6, 16, 9, 0.85) !important;
+}
+.book-page-chapter.bp-finale * {
+  text-shadow: 0 2px 16px rgba(6, 16, 9, 0.72), 0 1px 4px rgba(6, 16, 9, 0.85) !important;
+}
+.book-page-chapter.bp-finale::before {
+  display: none !important;
+  content: none !important;
+}
+
+@media (min-width: 769px) {
+  .book-film-section.book-page-film {
+    height: 430vh;
+    margin-top: var(--header-height, 56px);
+    position: relative;
+    overflow: clip;
+  }
+
+  .book-film-section.book-page-film .book-film-viewport {
+    position: sticky;
+    top: var(--header-height, 56px);
+    height: calc(100vh - var(--header-height, 56px));
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   DESKTOP SHOPIFY-STYLE PORTAL STAGE (v6)
+   Replaces flat whiteout screens with botanical reticle, radial contrast
+   scrim, and white/ivory editorial copy set directly on the WebGL2 portal.
+   ========================================================================== */
+.book-page-whiteout {
+  display: none !important;
+}
+
+.bp-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  color: rgba(244, 235, 208, 0.22);
+  will-change: transform, opacity;
+}
+
+.bp-reticle line,
+.bp-reticle circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.bp-reticle-ring {
+  transition: opacity 0.35s ease;
+}
+
+.bp-scrim {
+  display: none !important;
+}
+
+.book-page-chapter .bp-title,
+.book-page-chapter .bp-finale-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-size: clamp(3.15rem, 7.8vw, 6.8rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.04 !important;
+  padding-bottom: 0.14em !important;
+  overflow: visible !important;
+  color: #f5f2eb !important;
+  text-shadow: none !important;
+}
+
+.book-page-chapter .bp-spread {
+  display: block !important;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0.85rem auto 0;
+  text-align: center;
+  overflow: visible !important;
+}
+
+.bp-rule-divider {
+  display: none !important;
+}
+
+.book-page-chapter .bp-page,
+.book-page-chapter .bp-page p {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-size: clamp(1.38rem, 2.35vw, 2.05rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+  color: #f5f2eb !important;
+  text-shadow: none !important;
+}
+
+.book-page-chapter .bp-page p::first-letter {
+  font-family: 'Pinyon Script', 'Instrument Serif', Georgia, serif !important;
+  font-size: 2.15em;
+  line-height: 0.7;
+  padding-right: 0.06em;
+  font-weight: 400;
+  color: #f5f2eb;
+}
+
+.book-page-chapter .bp-lead-w {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+.bp-rule-divider {
+  width: 34px;
+  height: 1.5px;
+  background: rgba(244, 235, 208, 0.42) !important;
+  margin: 1.1rem auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-reticle,
+  .bp-scrim {
+    display: none !important;
+  }
+}
+
+/* Editorial ivory CTA matching the Instrument Serif dark botanical finale */
+.book-page-chapter .btn-primary.book-chapter-cta {
+  background-color: #f6f2e9 !important;
+  color: #142416 !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 9999px !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  min-height: 44px !important;
+  padding: 12px 28px !important;
+  text-shadow: none !important;
+  box-shadow: 0 10px 28px rgba(6, 16, 9, 0.38) !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+
+.book-page-chapter .btn-primary.book-chapter-cta:hover {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* The directive's brand-green hairline divider survives the transparent sweep */
+.bp-rule-divider {
+  background: rgba(46, 79, 38, 0.35) !important;
+}
+
+/* Quote ink on the white paper (was white-on-white = invisible) */
+.book-page-chapter.on-white .bp-quote-line,
+.book-page-chapter.on-white .bp-quote-sub,
+.book-page-chapter.on-white .bp-quote-source {
+  color: #131a12;
+  text-shadow: none;
+}
+
+.book-page-chapter.bp-finale .bp-finale-eyebrow,
+.book-page-chapter.bp-finale .bp-finale-title,
+.book-page-chapter.bp-finale .bp-finale-tagline,
+.book-page-chapter.bp-finale .bp-finale-author {
+  transition: color 0.35s ease;
+}
+
+.book-page-chapter.bp-finale.on-cream .bp-finale-eyebrow,
+.book-page-chapter.bp-finale.on-cream .bp-finale-author {
+  color: #4a644e !important;
+}
+
+.book-page-chapter.bp-finale.on-cream .bp-finale-title {
+  color: #1b381f !important;
+}
+
+.book-page-chapter.bp-finale.on-cream .bp-finale-tagline {
+  color: #2f4232 !important;
+}
+
+.book-page-chapter.bp-finale.on-cream .book-chapter-cta,
+.book-page-chapter.bp-finale.on-cream .btn.btn-primary.book-chapter-cta {
+  background-color: #2e4f26 !important;
+  color: #ffffff !important;
+  border-color: #2e4f26 !important;
+}
+
+.book-page-chapter.bp-finale.on-cream .btn.btn-primary.book-chapter-cta:hover {
+  background-color: #1f3919 !important;
+  border-color: #1f3919 !important;
+}
+
+/* Pull-quote support lines — completed thought, book-style */
+.bp-quote-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+}
+
+.bp-quote-source {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 1.4rem 0 0;
+}
+
+/* ==========================================================================
+   FILM HEADLINES — center-aligned, typographic, no book chrome.
+   Book format (running head + two-page spread) exists ONLY on white pages.
+   ========================================================================== */
+
+/* Running head is a book element: film-only unless the white page is up */
+.book-page-chapter .bp-running {
+  display: none;
+}
+
+.book-page-chapter.on-white .bp-running {
+  display: flex;
+}
+
+
+
+
+
+/* Mobile white-page compaction — keep the whole spread on screen (no crop) */
+@media (max-width: 768px) {
+  .book-page-chapter.on-white .bp-spread {
+    gap: 1.2rem;
+  }
+
+  .book-page-chapter.on-white .bp-page {
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+
+  .book-page-chapter.on-white .bp-title {
+    font-size: clamp(1.55rem, 5.6vw, 2rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .book-page-chapter.on-white .bp-running {
+    margin-bottom: 0.8rem;
+  }
+
+  .book-page-chapter.on-white {
+    padding: 0 1.1rem;
+  }
+}
+
+/* Pull-quote block: centered stack, no drift */
+.book-page-chapter.bp-quote {
+  place-self: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  max-width: 44rem;
+}
+
+.bp-quote-line,
+.bp-quote-sub,
+.bp-quote-source {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* One-liner white pages (client: text = one liners) */
+.book-page-chapter.on-white .bp-spread:has(.bp-page:only-child) {
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+  text-align: center;
+}
+
+/* While the engine is still preparing the line-split, no text is shown —
+   this kills the split-second raw-text flash at page start. */
+html.js-splitting .book-page-chapter .bp-title,
+html.js-splitting .book-page-chapter .bp-page p {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Sub-line (one-liner copy) shows on BOTH film and white, centered */
+.book-page-chapter .bp-spread {
+  display: block;
+  margin-top: 1.4rem;
+}
+
+.book-page-chapter .bp-page {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   MOBILE TEXT TYPOGRAPHY — clean, even, organized
+   ════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .book-page-chapter.is-active {
+    padding: 0 20px;
+  }
+
+  /* Headline: compact but balanced */
+  .book-page-chapter .bp-title .bp-line-inner {
+    font-size: 22px;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  /* One-liner body: comfortable, even rhythm */
+  .book-page-chapter .bp-page p {
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  /* Words must flow as an inline text stream — no inline-block artifacts */
+  .book-page-chapter .bp-w {
+    display: inline !important;
+    white-space: normal;
+  }
+
+  /* Even breathing between headline and sub-line */
+  .book-page-chapter .bp-spread {
+    margin-top: 1.1rem;
+  }
+
+  /* Drop cap: float breaks mobile rhythm — disable */
+  .book-page-chapter .bp-dropcap {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   MOBILE EDITORIAL TYPOGRAPHY (system directive)
+   Locked tokens • centered column • uniform rhythm • brand green lead
+   ════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Section surface + layout: solid paper only when the white page phase is active */
+  .book-page-chapter.is-active.on-white {
+    background: #FAF9F6 !important;
+    padding: 28px 28px 48px; /* px-7 + optical lift (pb-12) */
+    max-width: 100%;
+  }
+
+  /* Headline: 28px, balanced; dark ink only on white paper */
+  .book-page-chapter .bp-title {
+    font-size: 28px !important;
+    font-weight: 500;
+    line-height: 1.18 !important;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+  .book-page-chapter.on-white .bp-title {
+    color: #181B18 !important;
+  }
+  .book-page-chapter .bp-title .bp-line-inner {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* Hairline divider: brand green, 35% */
+  .bp-rule-divider {
+    width: 28px;
+    height: 1.5px;
+    background: rgba(46, 79, 38, 0.35);
+    margin: 20px auto;
+  }
+
+  /* Body copy: 17px, uniform 1.68 line-height */
+  .book-page-chapter .bp-page p {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.68;
+    letter-spacing: 0;
+    color: #464B46;
+    max-width: 34ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Brand green lead-in clause */
+  .book-page-chapter .bp-lead-w {
+    color: #2E4F26 !important;
+    font-weight: 500;
+    text-shadow: none !important;
+  }
+
+  .book-page-chapter .bp-spread {
+    margin-top: 0;
+  }
+}

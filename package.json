@@ -1,0 +1,23 @@
+{
+  "name": "the-new-me-website",
+  "version": "2.0.0",
+  "description": "The New Me - Reverse Aging & Botanical Formulation Platform",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "start": "python3 -m http.server 8000",
+    "clean": "python3 scripts/clean-ghosts.py",
+    "build": "echo 'Static production ready. Publish directory is repo root.'",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "wellness",
+    "botanical-protein",
+    "longevity",
+    "clinical-botany",
+    "reverse-aging"
+  ],
+  "author": "The New Me",
+  "license": "UNLICENSED"
+}
