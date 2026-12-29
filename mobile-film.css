@@ -325,27 +325,43 @@
 
 .mstage-index-item {
   font-family: var(--font-stage-ui);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(248, 250, 252, 0.44);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(248, 250, 252, 0.48);
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 0.45rem;
-  transition: color 0.14s ease-out, transform 0.14s ease-out;
+  min-width: 112px;
+  transition: color 0.14s ease-out;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+}
+
+.mstage-dots {
+  flex: 1;
+  min-width: 14px;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.14s ease-out;
+}
+
+.mstage-index-item.is-active .mstage-dots {
+  opacity: 1;
 }
 
 .mstage-index-item .num {
   display: inline-block;
-  width: 1.2rem;
-  font-variant-numeric: tabular-nums;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-align: right;
+  min-width: 1rem;
 }
 
 .mstage-index-item.is-active {
-  color: #fff8e6;
-  transform: translateX(3px);
+  color: #ffffff;
 }
 
 .mstage-progress {
