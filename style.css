@@ -3740,16 +3740,9 @@ svg {
 
 .topic-pills,
 .topic-chips {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
   gap: 8px !important;
-}
-
-@media (max-width: 640px) {
-  .topic-pills,
-  .topic-chips {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
 }
 
 .topic-pill,
@@ -3757,6 +3750,8 @@ svg {
   text-align: center !important;
   justify-content: center !important;
   border-radius: 8px !important;
+  flex: 1 1 auto !important;
+  padding: 10px 16px !important;
 }
 
 .faq-item {
