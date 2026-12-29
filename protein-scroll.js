@@ -140,7 +140,7 @@
     }
     return idx % 2 === 1 ? idx - 1 : idx;
   }
-  const FRAME_16X9_PATH = (idx) => `frames/protein_16x9/frame_${String(snap16x9Frame(idx)).padStart(4, '0')}.webp?v=16_9_bloom_v3`;
+  const FRAME_16X9_PATH = (idx) => `frames/protein_16x9/frame_${String(snap16x9Frame(idx)).padStart(4, '0')}.webp?v=16_9_bloom_v4`;
   // Bloom 1 path removed — no longer used
   const BLOOM_2_16X9_PATH = (idx) => `frames/protein_16x9/transitions/hard_bloom_${String(idx).padStart(2, '0')}.webp?v=16_9_bloom_v3`;
   const FINAL_PACKSHOT_STILL = 'images/hero-packshot.jpg?v=mfilm_v8';
@@ -368,7 +368,7 @@
   }
 
   // Resolves frame index to active frame file names (Mobile 9:16)
-  const FRAME_PATH = (idx) => `frames/protein/frame_${String(ACTIVE_FRAMES[idx]).padStart(3, '0')}.webp?v=v3_pre1_flow`;
+  const FRAME_PATH = (idx) => `frames/protein/frame_${String(ACTIVE_FRAMES[idx]).padStart(3, '0')}.webp?v=v4_pre1_flow`;
   const LUMA_PATH = (idx) => `frames/protein/transitions/luma_${String(idx).padStart(2, '0')}.webp?v=v3_pre1_flow`;
 
   /**
