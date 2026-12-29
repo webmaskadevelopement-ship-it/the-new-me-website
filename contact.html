@@ -15,7 +15,7 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     
-    <link rel="stylesheet" href="style.css?v=mfilm_v30">
+    <link rel="stylesheet" href="style.css?v=mfilm_v31">
     <style>
         :root {
             --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -91,18 +91,14 @@
             margin: 0 auto;
         }
         .contact-kicker {
-            display: inline-block;
-            background: rgba(31, 62, 33, 0.08);
+            display: block;
             color: var(--accent-green);
             font-family: var(--font-body);
-            font-size: 0.78rem;
-            font-weight: 800;
+            font-size: 0.72rem;
+            font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            padding: 6px 18px;
-            border-radius: 50px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(31, 62, 33, 0.16);
+            margin-bottom: 12px;
         }
         .contact-hero-title {
             font-family: var(--font-heading);
@@ -125,7 +121,7 @@
 
         /* Main Contact Grid */
         .contact-main-section {
-            padding: 64px 24px 96px;
+            padding: clamp(32px, 5vw, 56px) 20px;
             background-color: var(--bg-white, #ffffff);
         }
         .contact-grid-container {
@@ -133,7 +129,7 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 48px;
+            gap: clamp(28px, 4vw, 48px);
         }
         @media (min-width: 992px) {
             .contact-grid-container {
@@ -146,7 +142,7 @@
         .channels-col {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
         }
         .channel-card {
             background: #ffffff;
@@ -187,17 +183,13 @@
             flex: 1;
         }
         .channel-tag {
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             color: var(--accent-green);
-            background: rgba(31, 62, 33, 0.06);
-            padding: 4px 12px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 8px;
-            border: 1px solid rgba(31, 62, 33, 0.12);
+            display: block;
+            margin-bottom: 4px;
         }
         .channel-title {
             font-family: var(--font-heading);
@@ -270,15 +262,15 @@
             gap: 10px;
         }
         .topic-chip {
-            background: #f4f6f4;
+            background: #ffffff;
             color: var(--text-dark);
-            font-size: 0.86rem;
-            font-weight: 700;
-            padding: 9px 18px;
-            border-radius: 30px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
             cursor: pointer;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            transition: all 0.25s ease;
+            border: 1px solid rgba(20, 36, 22, 0.12);
+            transition: all 0.2s ease;
             user-select: none;
             white-space: nowrap;
             min-height: 44px;
@@ -297,7 +289,7 @@
             background: var(--accent-green);
             color: #ffffff;
             border-color: var(--accent-green);
-            box-shadow: 0 4px 14px rgba(31, 62, 33, 0.25);
+            box-shadow: none;
         }
 
         /* Form Controls */
@@ -329,16 +321,17 @@
         }
         .field-input, .field-textarea {
             width: 100%;
-            padding: 14px 18px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            background: #fafbfa;
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(20, 36, 22, 0.14);
+            background: #ffffff;
             font-family: var(--font-body);
-            font-size: 0.98rem;
-            font-weight: 600;
+            font-size: 0.96rem;
+            font-weight: 500;
             color: var(--text-dark);
-            transition: all 0.25s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
             outline: none;
+            box-sizing: border-box;
         }
         .field-input::placeholder, .field-textarea::placeholder {
             color: #777777;
@@ -355,29 +348,29 @@
         }
         .btn-contact-submit {
             width: 100%;
-            padding: 16px 28px;
+            padding: 15px 24px;
             background: var(--accent-green);
             color: #ffffff;
             font-family: var(--font-body);
-            font-size: 1.02rem;
+            font-size: 0.96rem;
             font-weight: 700;
             border: none;
-            border-radius: 30px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             min-height: 48px;
             touch-action: manipulation;
-            box-shadow: 0 8px 24px rgba(31, 62, 33, 0.28);
-            margin-top: 10px;
+            box-shadow: none;
+            margin-top: 8px;
         }
         .btn-contact-submit:hover {
             background: var(--accent-green-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(31, 62, 33, 0.38);
+            transform: none;
+            box-shadow: none;
         }
 
         /* Confirmation State */
@@ -1049,6 +1042,6 @@
             });
         });
     </script>
-    <script src="script.js?v=mfilm_v30"></script>
+    <script src="script.js?v=mfilm_v31"></script>
 </body>
 </html>

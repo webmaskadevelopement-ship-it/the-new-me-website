@@ -1780,18 +1780,23 @@ body.drawer-open {
   }
 
   .featured-title {
-    font-size: 1.2rem;
-    margin-bottom: var(--space-sm);
+    font-size: 1.15rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .marquee-container {
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
   }
 
   .marquee-track {
-    gap: 3rem;
-    padding-right: 3rem;
+    gap: 2rem;
+    padding-right: 2rem;
   }
 
   .marquee-track img {
-    height: 36px;
-    max-width: 120px;
+    height: 28px;
+    max-width: 96px;
   }
 
   /* ─── 10. BLOG - compact vertical stack, small cards ─── */
@@ -3567,7 +3572,7 @@ svg {
   margin-block: 4px 6px !important;
 }
 
-/* Restore clean pale-sage Newsletter card (without leaf text collision) */
+/* Restore clean pale-sage Newsletter card with crisp botanical leaves */
 .newsletter-section {
   background: #ffffff !important;
   padding: clamp(32px, 4vw, 52px) var(--space-md) !important;
@@ -3577,13 +3582,26 @@ svg {
 .newsletter-inner {
   background-color: var(--light-green) !important;
   border-radius: var(--radius-lg) !important;
-  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px) !important;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 8vw, 120px) !important;
   border: none !important;
   box-shadow: none !important;
+  position: relative !important;
+  overflow: hidden !important;
 }
 
 .newsletter-leaf {
-  display: none !important;
+  display: block !important;
+  opacity: 0.85 !important;
+}
+
+@media (max-width: 768px) {
+  .newsletter-inner {
+    padding: 28px 20px !important;
+  }
+  .newsletter-leaf {
+    opacity: 0.25 !important;
+    max-width: 22% !important;
+  }
 }
 
 /* ==========================================================================
@@ -3592,11 +3610,20 @@ svg {
 .about-hero-section,
 .brand-story-section,
 .pillars-section,
-.mission-vision-section,
-.contact-hero-section,
+.mission-vision-section {
+  padding-block: clamp(44px, 5.5vw, 72px) !important;
+}
+
+.contact-hero-section {
+  padding: calc(var(--header-height, 60px) + clamp(28px, 4vw, 48px)) 20px clamp(28px, 4vw, 44px) !important;
+  border-bottom: none !important;
+}
+
 .headquarters-section,
 .contact-faq-section {
-  padding-block: clamp(55px, 6.5vw, 89px) !important;
+  padding: clamp(36px, 5vw, 60px) 20px !important;
+  border-top: none !important;
+  border-bottom: none !important;
 }
 
 @media (min-width: 900px) {
@@ -3629,10 +3656,14 @@ svg {
 .bento-item-badge,
 .bento-pillar-tag,
 .contact-eyebrow,
+.contact-kicker,
+.channel-tag,
 .faq-eyebrow,
 .channel-badge,
 .hq-eyebrow,
-.hq-meta-badge {
+.hq-meta-badge,
+.hero-badge,
+.category-badge {
   background: none !important;
   border: none !important;
   padding: 0 !important;
@@ -3700,10 +3731,11 @@ svg {
 }
 
 .contact-form-card {
-  background: var(--tnm-surface-ivory) !important;
-  border: 1px solid var(--tnm-hairline) !important;
-  border-radius: 12px !important;
+  background: #f8f7f2 !important;
+  border: none !important;
+  border-radius: 14px !important;
   box-shadow: none !important;
+  padding: clamp(22px, 4vw, 36px) !important;
 }
 
 .topic-pills,
@@ -3788,13 +3820,11 @@ svg {
 
 .blog-filter-pills {
   display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 24px !important;
-  justify-content: flex-start !important;
-  border-bottom: 1px solid var(--tnm-hairline) !important;
-  padding-bottom: 0 !important;
-  scrollbar-width: none !important;
+  flex-wrap: wrap !important;
+  gap: 8px 20px !important;
+  justify-content: center !important;
+  border-bottom: none !important;
+  padding: 0 16px !important;
 }
 
 @media (min-width: 769px) {
