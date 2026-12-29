@@ -3740,9 +3740,9 @@ svg {
 
 .topic-pills,
 .topic-chips {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
 }
 
 .topic-pill,
@@ -3750,8 +3750,7 @@ svg {
   text-align: center !important;
   justify-content: center !important;
   border-radius: 8px !important;
-  flex: 1 1 auto !important;
-  padding: 10px 16px !important;
+  padding: 10px 14px !important;
 }
 
 .faq-item {
