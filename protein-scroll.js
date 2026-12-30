@@ -17,11 +17,10 @@
 (function () {
   'use strict';
 
-  // Prevent browser scroll jumps and erratic pin snapping on page refresh
+  // Allow scroll position restoration across page refreshes
   if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
+    history.scrollRestoration = 'auto';
   }
-  window.scrollTo(0, 0);
 
   // Active frame indices (82-126, 308-346, 456-506 restored, 206-282 ported to temp, even frames elsewhere)
   const ACTIVE_FRAMES = (() => {

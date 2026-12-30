@@ -6,6 +6,36 @@
 (function () {
   'use strict';
 
+  // Preserve exact scroll position across page refreshes
+  const scrollKey = 'tnm_scroll_' + (window.location.pathname || '/');
+  const saveScrollPos = () => {
+    try {
+      sessionStorage.setItem(scrollKey, String(window.scrollY || window.pageYOffset || 0));
+    } catch (_) {}
+  };
+  window.addEventListener('pagehide', saveScrollPos);
+  window.addEventListener('beforeunload', saveScrollPos);
+  let saveTimer = null;
+  window.addEventListener('scroll', () => {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      saveScrollPos();
+    }, 200);
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    try {
+      const saved = parseInt(sessionStorage.getItem(scrollKey) || '', 10);
+      if (!isNaN(saved) && saved > 0) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            window.scrollTo({ top: saved, left: 0, behavior: 'auto' });
+          }, 80);
+        });
+      }
+    } catch (_) {}
+  });
+
   // Clone story video cards once for seamless infinite marquee loop
   const storyTrack = document.querySelector('.story-grid-desktop');
   if (storyTrack && !storyTrack.dataset.cloned) {
