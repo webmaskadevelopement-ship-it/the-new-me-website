@@ -20,7 +20,6 @@
   var KEYFRAMES = [
     { id: 'hero', src: 'DATA/Author Images/Studio Portrait of Character  Image1 , Image2 , Image3 wearing a black T shirt seated at a polished.webp' },
     { id: '045', src: 'frames/book-page/frame_045.webp' },
-    { id: '093', src: 'frames/book-page/frame_093.webp' },
     { id: '163', src: 'frames/book-page/frame_163.webp' },
     { id: '305', src: 'frames/book-page/frame_305.webp' }
   ];
@@ -29,10 +28,10 @@
   //   0.00..0.03 -> Hold Author Portrait (Hero slide intact)
   //   0.03..0.22 -> Bottom-Up Fluid Portal (Author Portrait -> 045, uDirMode=1)
   //   0.22..0.40 -> Hold 045 (Chapter a: It begins with one page.)
-  //   0.40..0.54 -> WebGL2 Portal 1 (045 -> 093 -> 163)
-  //   0.54..0.72 -> Hold 163 (Chapter b: The Renewal Practice.)
-  //   0.72..0.86 -> WebGL2 Portal 2 (163 -> 305)
-  //   0.86..1.00 -> Hold 305 (Chapter finale: The New Me 2.0)
+  //   0.40..0.52 -> WebGL2 Portal 1 (045 -> 163 directly, matching mobile)
+  //   0.52..0.72 -> Hold 163 (Chapter b: The Renewal Practice.)
+  //   0.72..0.83 -> WebGL2 Portal 2 (163 -> 305)
+  //   0.83..1.00 -> Hold 305 (Chapter finale: The New Me 2.0)
   var PHASES = [
     { id: 'a', start: 0.21, end: 0.41, hasPara: true, paraWin: [0.23, 0.39] },
     { id: 'b', start: 0.52, end: 0.73, hasPara: true, paraWin: [0.55, 0.71] },
@@ -463,21 +462,16 @@
       // Scene 0 (0.22..0.40): Keyframe 045
       if (p < 0.40) {
         var t0 = (p - 0.22) / 0.18;
-        return { a: '045', b: '093', mix: 0, seed: 1.4, zoom: 1.02 + t0 * 0.04, dirMode: 0 };
+        return { a: '045', b: '163', mix: 0, seed: 1.4, zoom: 1.02 + t0 * 0.04, dirMode: 0 };
       }
-      // Portal 1A (0.40..0.47): 045 -> 093
-      if (p < 0.47) {
-        var m1 = (p - 0.40) / 0.07;
-        return { a: '045', b: '093', mix: m1, seed: 2.1, zoom: 1.06 + Math.sin(m1 * Math.PI) * 0.03, dirMode: 0 };
+      // Portal 1 (0.40..0.52): direct 045 -> 163 (removed extra 093 blank step)
+      if (p < 0.52) {
+        var m1 = (p - 0.40) / 0.12;
+        return { a: '045', b: '163', mix: m1, seed: 2.1, zoom: 1.06 + Math.sin(m1 * Math.PI) * 0.03, dirMode: 0 };
       }
-      // Portal 1B (0.47..0.54): 093 -> 163
-      if (p < 0.54) {
-        var m2 = (p - 0.47) / 0.07;
-        return { a: '093', b: '163', mix: m2, seed: 4.3, zoom: 1.06 + Math.sin(m2 * Math.PI) * 0.03, dirMode: 0 };
-      }
-      // Scene 1 (0.54..0.72): Keyframe 163
-      if (p < 0.72) {
-        var t1 = (p - 0.54) / 0.18;
+      // Scene 1 (0.52..0.70): Keyframe 163
+      if (p < 0.70) {
+        var t1 = (p - 0.52) / 0.18;
         return { a: '163', b: '305', mix: 0, seed: 4.3, zoom: 1.03 + t1 * 0.05, dirMode: 0 };
       }
       // Portal 2 (0.70..0.83): 163 -> 305
