@@ -234,14 +234,45 @@
     document.body.appendChild(progressBar);
   }
 
+  let scrollRafPending = false;
   function updateScrollProgress() {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-    if (progressBar) progressBar.style.width = scrolled + '%';
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      scrollRafPending = false;
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const ratio = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+      if (progressBar) {
+        progressBar.style.width = '100%';
+        progressBar.style.transformOrigin = 'left center';
+        progressBar.style.transform = `scaleX(${ratio})`;
+      }
+    });
   }
 
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  // Newsletter form handler
+  document.querySelectorAll('form.newsletter-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const btn = form.querySelector('button[type="submit"]');
+      if (!input || !input.checkValidity()) {
+        if (input) input.reportValidity();
+        return;
+      }
+      const fd = new FormData(form);
+      fetch('/', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+        .catch(() => {})
+        .finally(() => {
+          if (btn) btn.textContent = 'Subscribed';
+          input.value = '';
+          input.placeholder = 'Thank you for joining!';
+        });
+    });
+  });
 
   // 2. IntersectionObserver for Scroll Reveal
   const observerOptions = {

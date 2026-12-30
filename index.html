@@ -15,11 +15,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     
-    <link rel="stylesheet" href="style.css?v=mfilm_v36">
+    <link rel="stylesheet" href="style.css?v=mfilm_v37">
     <link rel="stylesheet" href="scroll-video.css?v=fix_v36">
     <link rel="stylesheet" href="book-film.css?v=fix_v36">
-    <link rel="stylesheet" href="book-page.css?v=mfilm_v36">
-    <link rel="stylesheet" href="mobile-film.css?v=mfilm_v36">
+    <link rel="stylesheet" href="book-page.css?v=mfilm_v37">
+    <link rel="stylesheet" href="mobile-film.css?v=mfilm_v37">
 <link rel="canonical" href="https://thenewme.com/">
 <meta property="og:site_name" content="The New Me">
 <meta property="og:title" content="The New Me - Reverse Aging &amp; Rebuild Health">
@@ -541,10 +541,11 @@
                 <h2>Join the Movement</h2>
                 <p>Get expert tips, new updates and exclusive offers.</p>
             </div>
-            <div class="newsletter-form">
-                <input type="email" placeholder="Enter your email address" class="email-input">
-                <button class="btn btn-primary">Subscribe</button>
-            </div>
+            <form class="newsletter-form" name="newsletter" method="POST" data-netlify="true">
+                <input type="hidden" name="form-name" value="newsletter">
+                <input type="email" name="email" placeholder="Enter your email address" class="email-input" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
         </div>
     </section>
 
@@ -618,13 +619,13 @@
     </div>
 
     <script src="vendor/gsap/gsap.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';document.head.appendChild(s);"></script>
-    <script src="site-loader.js?v=mfilm_v36"></script>
-    <script src="script.js?v=mfilm_v36"></script>
+    <script src="site-loader.js?v=mfilm_v37"></script>
+    <script src="script.js?v=mfilm_v37"></script>
     <script src="vendor/gsap/ScrollTrigger.min.js"></script>
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="fade-content.js?v=fix_v36"></script>
-    <script src="book-scroll.js?v=mfilm_v36"></script>
-    <script src="mobile-film.js?v=mfilm_v36"></script>
+    <script src="book-scroll.js?v=mfilm_v37"></script>
+    <script src="mobile-film.js?v=mfilm_v37"></script>
     <!-- FadeContent "mist" reveal (react-bits port) for the page hero -->
     <script>
         (function () {
