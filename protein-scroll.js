@@ -106,11 +106,11 @@
 
   // 16:9 Desktop Master Sequence Configuration
   // Shot 1 (Cloudscape, frames 0–57) REMOVED — replaced by ScrollExpand packshot hero.
-  // Canvas now begins at frame 82 (Canadian Yellow Pea Isolate).
+  // Canvas now begins at frame 82 (Australian Yellow Pea Isolate).
   // Hard Bloom 2 (24 steps): Between frame 728 and frame 729 (high-energy radiant flare)
   // New total: 910 video frames (82..967 excluding 58) + 24 Hard Bloom = 933 steps (0..932)
   const SHOT_METADATA_16X9 = [
-    { id: 1, name: "Canadian Yellow Pea Isolate", start: 82, end: 238, count: 157, subtitle: "Dew & Golden Pods", startProgress: 0.000 },
+    { id: 1, name: "Australian Yellow Pea Isolate", start: 82, end: 238, count: 157, subtitle: "Dew & Golden Pods", startProgress: 0.000 },
     { id: 2, name: "Sprouted Brown Rice", start: 243, end: 473, count: 231, subtitle: "Hypoallergenic Matrix", startProgress: 0.170 },
     { id: 3, name: "Cold-Pressed Pumpkin Seeds", start: 526, end: 650, count: 125, subtitle: "Mineral Harvest", startProgress: 0.447 },
     { id: 4, name: "Madagascar Vanilla Orchid", start: 684, end: 799, count: 116, subtitle: "Pure Orchid Aromatics", startProgress: 0.658 },
@@ -958,7 +958,7 @@
           this.loadedCount++;
         };
 
-        // Priority 1: Instant Hero Frame 82 (Canadian Yellow Pea Isolate — canvas entry frame)
+        // Priority 1: Instant Hero Frame 82 (Australian Yellow Pea Isolate — canvas entry frame)
         const firstImg = new Image();
         firstImg.src = FRAME_16X9_PATH(82);
         const renderFirst = () => {
@@ -1448,7 +1448,7 @@
 
         if (self.isDesktop) {
           // Strictly calibrated to 16:9 video frame boundaries:
-          // Chapter 02 (CANADIAN YELLOW PEA: frames 82..238 / steps 0..158 -> canvasP 0.000..0.162)
+          // Chapter 02 (AUSTRALIAN YELLOW PEA: frames 82..238 / steps 0..158 -> canvasP 0.000..0.162)
           // Fades in as bloom dissolves into frame 82, holds through golden pods, fades out as rice rows arrive
           addChapterAndDock(2, 0.010, 0.035, 0.155, 0.170);
 
@@ -1472,7 +1472,7 @@
           // Chapter 01 (THE NEW ME EXPERIENCE: frames 000..024 -> progress 0.000..0.065)
           addChapterAndDock(1, 0.000, 0.000, 0.048, 0.065, true);
 
-          // Chapter 02 (CANADIAN YELLOW PEA: frames 042..115 -> progress 0.083..0.254)
+          // Chapter 02 (AUSTRALIAN YELLOW PEA: frames 042..115 -> progress 0.083..0.254)
           addChapterAndDock(2, 0.083, 0.100, 0.235, 0.254);
 
           // Chapter 03 (SPROUTED BROWN RICE: frames 130..286 -> progress 0.276..0.422)
@@ -1681,7 +1681,7 @@
             {
               shot: 1,
               badge: "01",
-              title: "Canadian Yellow Pea",
+              title: "Australian Yellow Pea",
               subline: "Builds muscle. Zero bloat.",
               pill: "Hypoallergenic Isolate",
               protein: "18.8g",
@@ -1829,7 +1829,7 @@
       if (!this.chapterDots || this.chapterDots.length === 0) return;
       const SHOT_SEEK_PROGRESS = {
         // canvas-phase visual peak stops mapped onto the unified pin (desktop-only chapter card)
-        1: unifiedProgress(0.112), // Canadian Yellow Pea Isolate (open pod peak frame 186)
+        1: unifiedProgress(0.112), // Australian Yellow Pea Isolate (open pod peak frame 186)
         2: unifiedProgress(0.285), // Sprouted Brown Rice (stops before bloom frame 473)
         3: unifiedProgress(0.540), // Cold-Pressed Pumpkin Seeds (frame 526..650)
         4: unifiedProgress(0.715), // Madagascar Vanilla Orchid (frame 684..799)
